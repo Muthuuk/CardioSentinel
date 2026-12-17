@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardioSentinel - User guide</title><link rel="stylesheet" href="css/style.css">
+<style>:root{--brand:#7B241C;--brand-2:#1B4F72;}</style></head>
+<body>
+<header class="top"><div><h1>CardioSentinel - User guide</h1><p>AI agent for cardiology: chest pain, coronary and heart failure risk, AF, rhythm and blood pressure</p></div>
+<nav class="top-actions"><a class="btn3d gold" href="index.html">Open the app</a><a class="btn3d light" href="feedback.html">Give feedback</a></nav></header>
+<div class="page">
+<div class="banner"><b>Please read:</b> CardioSentinel is a research prototype for evaluation only. It is not a medical device, does not diagnose, and must not be used for real care decisions. If you have chest pain that lasts more than 15 minutes or spreads to your arm, jaw, neck or back, call 999. Local cardiology protocols always take priority.</div>
+
+<h2>1. What the app does</h2>
+<p>Heart and circulation problems are among the most common reasons people see a doctor, and many decisions are urgent: is this chest pain a heart attack? Does this person with an irregular heartbeat (atrial fibrillation, or AF) need a blood thinner? Is fluid building up in someone with heart failure?</p>
+<p>CardioSentinel is an AI agent that supports these decisions. It always checks for emergency signs first, works out the scores cardiologists use every day, adds explainable AI models trained on open research data, and matches everything to the NICE and European (ESC) guideline pathways as discussion points. A clinician makes every decision.</p>
+<p><b>Who it is for:</b> cardiologists, GPs, cardiac and heart failure nurses, pharmacists, patients and carers, researchers and students.</p>
+<p>It was built from the challenges set out in the requirements document <i>AI Agent Apps for Medical Areas</i>: safety first, explanations for every result, separate clinician and patient views, human approval of every decision, and honest reporting of what the AI can and cannot do.</p>
+
+<h2>2. Quick start (five minutes)</h2>
+<div class="step"><div class="n">1</div><div>Open the app and watch the <b>short tour video</b> (about 90 seconds) at the top of the page.</div></div>
+<div class="step"><div class="n">2</div><div>Press <b>▶ Guided tour</b>. Example patients (Robert (chest pain), Aisha (atrial fibrillation) and Peter (heart failure)) take you through every tool with no typing needed.</div></div>
+<div class="step"><div class="n">3</div><div>Switch between the <b>Clinician view</b> and the <b>Patient view</b> at the top to see how each audience is served.</div></div>
+<div class="step"><div class="n">4</div><div>Open <b>AI analytics</b> and <b>Trust and governance</b> to see the data and checks behind the AI models.</div></div>
+<div class="step"><div class="n">5</div><div>Press <b>Give feedback</b> and complete the form (about 10 minutes).</div></div>
+
+<h2>3. Clinician view and patient view</h2>
+<p>The switch at the top changes who the app is speaking to. The <b>patient view</b> shows only the tools meant for patients, uses everyday wording, puts emergency advice first and hides model scores that could be misread. The <b>clinician view</b> shows every tool, the scores, the AI models and their explanation bars, and the treatment plan with Accept, Change and Reject buttons. Your choice is remembered in this browser only.</p>
+
+<h2>4. How the agent works</h2>
+<p>Every tool follows five steps, and each one is written into the <b>Agent trace</b> panel on the right: <b>Perceive</b> (it reads the inputs and checks for unlikely values), <b>Plan</b> (it decides which rules apply, always checking red flags first), <b>Act</b> (it works out the score or prediction), <b>Check</b> (it applies the safety rules and the confidence level) and <b>Explain</b> (it gives its reasons and the guideline source). If inputs are missing, the result is marked as uncertain rather than guessed.</p>
+
+<h2>5. The tools, one by one</h2>
+<p>Each tool is a large 3D button. Press it and the tool opens underneath.</p>
+<h3>🫀 Chest pain check</h3><p>Patients tick any emergency signs; any one means <b>call 999</b>. Clinicians also get the <b>HEART score</b>, which adds five parts (History, ECG, Age, Risk factors, Troponin, each 0-2) to grade the risk of a heart attack or similar event in the next six weeks: 0-3 low, 4-6 moderate, 7-10 high. Missing parts are counted as 0 and the result is marked uncertain.</p><p><b>Example:</b> Robert, 58, chest pain with sweating: call 999; HEART score 7, high risk.</p><h3>🧠 Coronary likelihood (AI model)</h3><p>Estimates the chance of significant narrowing of the heart arteries from tests that do not involve going inside the body (age, sex, blood pressure, cholesterol and exercise test results). Chest pain type is left out on purpose, because in this referral data people without chest pain had the most disease. It learned from 303 people who had an angiogram. The next step always follows NICE CG95: CT coronary angiography first for possible angina, whatever the estimate.</p><p><b>Example:</b> Bars show what raised or lowered the estimate; the agent also shows how many of the 10 most similar people in the data had disease.</p><h3>⚡ AF stroke and bleeding</h3><p>Works out <b>CHA2DS2-VASc</b> (stroke risk) and <b>ORBIT</b> (bleeding risk) side by side, as NICE NG196 recommends, and shows what guidance says about anticoagulation. No medicine or dose is suggested.</p><p><b>Example:</b> Aisha, 72, AF with high blood pressure and diabetes: CHA2DS2-VASc 4, guidance says offer anticoagulation.</p><h3>⚖️ Heart failure watch</h3><p>A daily weight and symptom diary. A gain of more than 2 kg in 3 days, more breathlessness or more swelling means contacting the heart failure team; breathlessness at rest or chest pain means 999. <b>Change detection</b> spots a steady rise even before a single day crosses the limit. Clinicians can add the heart failure outcome model (299 patients).</p><p><b>Example:</b> Peter, 66: weight up 2.5 kg in 3 days with more ankle swelling: contact the heart failure team today.</p><h3>📈 Rhythm and QT</h3><p>Corrects the QT interval on the ECG for heart rate (Bazett and Fridericia formulas). Over 500 ms is high risk. A short checklist judges whether a wearable ECG trace is good enough to read; poor traces are never interpreted.</p><p><b>Example:</b> QT 440 ms at 75 beats a minute: QTc 492 ms, prolonged.</p><h3>🩺 Home blood pressure</h3><p>Averages home readings against NICE NG136 thresholds (135/85 stage 1, 150/95 stage 2), draws a chart and flags a rising trend. Any reading of 180/120 or above gives a prompt-assessment message.</p><p><b>Example:</b> Seven readings averaging 153/95: stage 2, arrange a review soon.</p><h3>📋 Treatment plan</h3><p>Brings together results from the other tools and matches them to the guideline pathway: tests for possible angina, the four main medicine groups for heart failure with reduced ejection fraction (to be started by the specialist team), anticoagulation for AF and blood pressure treatment. Each point shows its source; the clinician presses <b>Accept</b>, <b>Change</b> or <b>Reject</b>, and the choice goes into the audit log.</p><p><b>Example:</b> Typical angina and ejection fraction 30%: CT coronary angiography, heart failure specialist review, cardiac rehabilitation.</p><h3>🚶 Rehab and education (patient view)</h3><p>A plain-language recovery plan, warning signs, questions for appointments and an activity diary towards 150 minutes a week.</p>
+<h3>📊 AI analytics (clinician view)</h3><p>Explore the open datasets behind the models: choose a dataset and a factor, and the chart shows how often the outcome happened in each group, next to the model's performance on people it had not seen. This shows the patterns the AI learned and where it is less reliable.</p>
+<h3>🛡️ Trust and governance</h3><p>Built on the V-EGRCSbyD framework (Validation, Ethics, Governance, Risk, Compliance and Security by Design). It has five parts: <b>model cards</b> (what each model learned from, its accuracy, calibration and limits), <b>fairness by group</b> (performance for different groups, with a warning when they differ), the <b>audit log</b> of this session (download or clear), <b>consent and data controls</b> (including a button that clears everything), and the <b>15 minimum architecture items</b> from the requirements document, marked honestly as met, partly met or planned. A link lets you report a safety concern.</p>
+<h3>💷 ROI calculator</h3><p>Works out set-up and running costs, savings, payback and three-year return on investment, with every figure editable.</p>
+
+<h2>6. Reading the results</h2>
+<p>Results use traffic-light colours: <span class="pill green">green</span> means routine, <span class="pill amber">amber</span> means action is suggested, and <span class="pill red">red</span> means urgent attention; a red banner means emergency help now. In explanation bars, orange bars push the estimate up and green bars pull it down, compared with an average person in the study. Every AI estimate shows its <b>confidence</b> (lower when inputs are missing) and how many of the <b>10 most similar people</b> in the open data had the outcome.</p>
+
+<h2>7. Where the AI predictions come from</h2>
+<p>Every model is an explainable logistic regression (one weight per input) trained on openly available research data by <code>model/train_model.py</code>, and checked with 5-fold cross-validation so every score is measured on people the model had not seen. AUROC measures how well a model ranks people: 0.5 is a coin toss and 1.0 is perfect.</p>
+<ul><li><b>Coronary disease likelihood</b>: Cleveland Clinic heart disease data (Detrano et al., 1989), UCI Machine Learning Repository; 303 people; tested on people it had not seen, AUROC 0.84 (a black-box model: 0.83). Chest pain type is deliberately left out: in this referral cohort people with no chest pain had the most disease (73%), a selection effect that would teach the model the wrong lesson. Mostly men (68%). The next test is chosen by NICE CG95, not by this estimate.</li><li><b>Heart failure outcome risk</b>: Heart failure clinical records (Chicco and Jurman, 2020), UCI Machine Learning Repository; 299 people; tested on people it had not seen, AUROC 0.78 (a black-box model: 0.74). All patients had reduced ejection fraction (NYHA class III-IV). Follow-up time removed to avoid leaking the outcome.</li></ul>
+<p>These are research and teaching models from small or specific populations. They must be re-trained and validated on local NHS data, with clinical safety sign-off, before any real use.</p>
+
+<h2>8. Safety and limits</h2>
+<ul><li>Emergency signs are always checked first and no score can lower them.</li><li>The app never names a medicine dose. Heart failure and AF medicines appear only as discussion points for the specialist team.</li><li>Poor-quality wearable ECG traces are not interpreted.</li><li>Both models come from small, old datasets (303 and 299 people, mostly men in the coronary data) and are research estimates only.</li>
+<li>The app supports decisions; it never makes them. Treatment plan points need a clinician's Accept, Change or Reject, and every report has a signature line.</li></ul>
+
+<h2>9. Privacy</h2>
+<p>Everything runs inside your web browser. The app has no database and sends no data to any server. Nothing is kept after you close the page, except your choice of view and any diary you choose to save on this device; the Trust and governance tool has a button that clears everything. Anonymous visit and button-click counts are collected with GoatCounter (no cookies, no personal data). Do not enter real patient names or NHS numbers during evaluation.</p>
+
+<h2>10. Videos</h2>
+<p>The app's own tour video (about 90 seconds) and the shared video <i>AI in healthcare: why AI agents? Benefits and safety, with Trust-Sentinel</i> are stored inside the app, so they play even on networks that block YouTube. Links to the other apps in the family and their tour videos are in the section <i>More AI agent apps and videos</i> on the home page.</p>
+
+<h2>11. Exporting a report</h2>
+<p>Press <b>Export report</b> to download an HTML summary of everything you ran, including the clinician's decisions on plan points. Open it in a browser and use <i>Print → Save as PDF</i> if you need a PDF.</p>
+
+<h2>12. Running and hosting the app</h2>
+<p><b>On your own computer:</b> download the repository and open <code>index.html</code> in Chrome, Edge, Firefox or Safari. No installation is needed.</p>
+<p><b>Source code:</b> <a href="https://github.com/Muthuuk/CardioSentinel">github.com/Muthuuk/CardioSentinel</a>. Please cite the Zenodo DOI shown in the app's footer.</p>
+<p><b>On Render.com:</b> create a new <i>Blueprint</i> and point it at the repository. The included <code>render.yaml</code> sets up a free static site with security headers.</p>
+<p><b>Model training (Google Colab):</b> <a href="https://colab.research.google.com/github/Muthuuk/CardioSentinel/blob/main/notebooks/CardioSentinel_Colab.ipynb" target="_blank" rel="noopener">open the notebook in Google Colab</a> (free, runs in your browser). It re-trains every model and draws the charts. On your own computer, run <code>python model/train_model.py</code>.</p>
+<p><b>New versions:</b> change the version number in <code>CITATION.cff</code> and push. A GitHub release is then created automatically, and Zenodo issues a new DOI version.</p>
+
+<h2>13. Giving feedback</h2>
+<p>Press <b>Give feedback</b>. The shared Microsoft Form opens in a new tab with CardioSentinel already selected. If it does not open, the built-in feedback page asks the same questions, including the System Usability Scale and the Toothbrush Test.</p>
+<p class="hint">Version 1.0.0 · Licence: MIT · Contact: muthu.ramachandran@forti5.tech</p>
+</div>
+<!-- Anonymous usage counting with GoatCounter (goatcounter.com): page visits and button clicks for this app,
+     with no cookies and no personal data. Visits are counted as "cardiosentinel/home" and clicks as "cardiosentinel/click/<button label>". -->
+<script>
+  window.goatcounter = { path: function (p) { return "cardiosentinel" + (p === "/" || p === "/index.html" ? "/home" : p); } };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button, a");
+    if (!b || !window.goatcounter || !window.goatcounter.count) return;
+    var t = (b.innerText || b.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (t) window.goatcounter.count({ path: "cardiosentinel/click/" + t, title: t, event: true });
+  });
+</script>
+<script data-goatcounter="https://muthu-ai-apps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

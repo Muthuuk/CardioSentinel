@@ -1,0 +1,30 @@
+{
+  "title": "CardioSentinel: AI agent for cardiology: chest pain, coronary and heart failure risk, AF, rhythm and blood pressure (ABH 2027 research prototype)",
+  "description": "CardioSentinel is an AI agent for heart care. It checks chest pain emergency signs and the HEART score, estimates coronary disease likelihood and heart failure outcome risk with explainable models trained on open data (Cleveland heart disease; heart failure clinical records), works out CHA2DS2-VASc and ORBIT for atrial fibrillation, corrects the QT interval, checks home blood pressure against NICE thresholds with change detection, and matches results to NICE and ESC treatment pathways as discussion points for clinician sign-off. Clinician and patient views, trust and governance tools, audit log. Research prototype; not a medical device.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Ramachandran, Muthu",
+      "affiliation": "Forti5 Technologies Ltd; CAIDS, University of South Africa (UNISA)",
+      "orcid": "0000-0002-5303-3100"
+    }
+  ],
+  "keywords": [
+    "cardiology",
+    "AI agent",
+    "HEART score",
+    "CHA2DS2-VASc",
+    "heart failure",
+    "explainable AI",
+    "ABH 2027"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Muthuuk/CardioSentinel",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
