@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "CardioSentinel: AI agent for cardiology: chest pain, coronary and heart failure risk, AF, rhythm and blood pressure"
-version: "1.0.0"
+version: "1.0.1"
 date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/Muthuuk/CardioSentinel"
